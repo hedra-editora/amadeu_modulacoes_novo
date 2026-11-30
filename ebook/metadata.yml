@@ -1,0 +1,83 @@
+---
+# ==============================================================================
+# 1. DADOS BIBLIOGRÁFICOS (DUBLIN CORE)
+# Estes campos são mapeados automaticamente para o OPF do EPUB.
+# ==============================================================================
+
+# IMPORTANTE: O script edlab_epub3.py sobrescreve estes campos automaticamente
+# usando o conteúdo do LaTeX. Mantenha formato "chave: valor".
+title: "A sociedade de controle"
+subtitle: "Manipulação e modulação nas redes digitais"
+author: "Joyce Souza, Rodolfo Avelino e Sérgio Amadeu da Silveira (orgs.)"
+publisher: "Editora Hedra"
+# rights: (removido para evitar duplicação na title page)
+# date: (removido para evitar duplicação na title page)
+
+# Idioma (IETF BCP 47) - Define o idioma global do livro
+lang: pt-BR
+
+# Identificador Único (ISBN ou UUID)
+# O Pandoc usa isso como dc:identifier
+identifier: "ISBN:978-65-89705-19-2"
+
+# Categorização (Mapeado para dc:subject)
+# subject: (sem ficha CIP)
+# tags: (sem ficha CIP)
+
+# Descrição (Sinopse) - Mapeado para dc:description
+description: "A sociedade de controle parte de alguns conceitos de Gilles Deleuze, em continuação com a ideia de sociedade disciplinar de Michel Foucault, para pensar uma interface inédita das sociedades contemporâneas: a modulação de comportamentos, opiniões…"
+
+# Sinopse completa (referência interna - não vai para o EPUB)
+description-full: "**A sociedade de controle** parte de alguns conceitos de Gilles Deleuze, em continuação com a ideia de *sociedade disciplinar* de Michel Foucault, para pensar uma interface inédita das sociedades contemporâneas: a modulação de comportamentos, opiniões, gostos e tendências no ambiente digital. Diferente do controle ou da disciplina, a modulação conduz seus usuários por caminhos oferecidos pelos dispositivos algorítmicos que gerenciam os interesses de influenciadores e influenciados. Os seis artigos aqui reunidos dão uma contribuição original e crítica para pensar a emergente esfera da modulação nas redes digitais."
+
+# Colaboradores (Tradutores, ilustradores, etc.)
+# Mapeado para dc:contributor
+contributor: "Joyce Souza, Rodolfo Avelino e Sérgio Amadeu da Silveira (organização)"
+
+# ==============================================================================
+# 2. CONFIGURAÇÕES DO EPUB (PANDOC)
+# ==============================================================================
+
+# Capa (Caminho relativo à raiz da compilação)
+# O script edlab_epub3.py tenta verificar se esse arquivo existe.
+# cover-image: (removido, arquivo não encontrado)
+
+# Metadados Técnicos de Publicação
+type: "Book"
+format: "EPUB3"
+page-progression-direction: ltr  # ltr (left-to-right) ou rtl
+
+# Sumário (Table of Contents)
+toc: true
+toc-title: "Sumário"
+toc-depth: 2             # 1=capítulos, 2=subseções
+
+# ==============================================================================
+# 3. ACESSIBILIDADE (SCHEMA.ORG)
+# Boas práticas modernas para EPUB3
+# ==============================================================================
+accessMode: textual
+accessibilityFeature: [structuralNavigation, tableOfContents, alternativeText]
+accessibilityHazard: none
+accessibilitySummary: "Esta publicação está estruturada logicamente com marcação semântica."
+
+# ==============================================================================
+# 4. CONFIGURAÇÕES INTERNAS DO PANDOC
+# ==============================================================================
+
+# Cria divs <section> ao redor dos capítulos
+section-divs: true
+
+# Prefixos para referências cruzadas automáticas
+linkReferences: true
+figureTitle: "Figura"
+tableTitle: "Tabela"
+eqnPrefix: "Equação"
+
+# ==============================================================================
+# 5. CONFIGURAÇÕES PARA OUTROS FORMATOS (Se reutilizar para PDF)
+# ==============================================================================
+# papersize: a5
+# mainfont: "Minion Pro"
+# fontsize: 11pt
+---

@@ -1,0 +1,1687 @@
+/* 
+   EDLAB EPUB3 - Classic Literature Style
+   CSS minimalista e profissional para literatura clássica e não-ficção.
+   Baseado nas melhores práticas da IDPF, DAISY e Readium.
+   
+   PRINCÍPIOS:
+   - Conteúdo separado de apresentação
+   - Tipografia limpa e legível
+   - Sem decorações que possam conflitar com temas do leitor
+   - Acessibilidade primeiro
+*/
+
+/* ===== 1. RESET E BASE ===== */
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.65;
+  /* Não definimos font-family para permitir escolha do usuário */
+  /* Não definimos color ou background para suportar Dark Mode nativo */
+  orphans: 2;
+  widows: 2;
+}
+
+/* ===== 2. TÍTULOS ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-align: left;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+  font-weight: bold;
+  color: inherit;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 1.45em;
+  margin-top: 1.5em;
+  margin-bottom: 0.8em;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  page-break-before: always;
+}
+
+h2 {
+  font-size: 1.2em;
+  /* Reduzido para fluir melhor nos paratextos comparado a h1 (1.45) */
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  page-break-before: auto;
+  /* Garante que h2 flua com o texto e não quebre a página */
+}
+
+/* Seções do impresso (\section/\subsection, edlab-sections.sty):
+   \centering\scshape\MakeTextLowercase — centradas, em versalete INTEGRAL
+   e minúsculas. O text-transform reproduz o \MakeTextLowercase: sem ele,
+   títulos como "Resposta de orides fontela à revista «marie claire»"
+   saíam em versal+versalete, com nomes próprios aparentando minúsculas. */
+h3 {
+  font-size: 1.05em;
+  text-align: center;
+  font-weight: normal;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+}
+
+h4 {
+  font-size: 0.95em;
+  text-align: center;
+  font-weight: normal;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+}
+
+h5 {
+  font-size: 1.1em;
+  font-variant: small-caps;
+  font-weight: normal;
+}
+
+h6 {
+  font-size: 1em;
+}
+
+/* Página de Título */
+h1.title {
+  text-align: center;
+  margin-top: 25vh;
+  font-size: 2.2em;
+}
+
+p.subtitle,
+h2.subtitle {
+  text-align: center;
+  font-weight: normal;
+  font-style: italic;
+  font-size: 1.2em;
+  margin-top: 0.5em;
+}
+
+p.author,
+h2.author {
+  text-align: center;
+  font-weight: normal;
+  font-size: 1.3em;
+  margin-top: 1.5em;
+}
+
+p.date,
+h3.date {
+  text-align: center;
+  font-weight: normal;
+  font-size: 0.95em;
+  margin-top: 2em;
+}
+
+/* ===== 3. PARÁGRAFOS ===== */
+p {
+  margin-top: 0;
+  margin-bottom: 0;
+  text-indent: 1.5em;
+  text-align: justify;
+}
+
+/* Primeiro parágrafo após título: sem indentação */
+h1+p,
+h2+p,
+h3+p,
+h4+p,
+h5+p,
+h6+p,
+blockquote+p,
+aside+p,
+div.chapter-author+p,
+div.argumento+p,
+div.epigraph+p,
+p.subtitle+p {
+  text-indent: 0;
+}
+
+/* Versalete upright dentro de itálico: \emph{\textsc{x}} aninhado noutro
+   \emph (ex.: a sigla fhc num título de obra) — o emph interno DESLIGA o
+   itálico no impresso. */
+span.upright,
+span.upright .smallcaps,
+span.smallcaps.upright {
+  font-style: normal;
+}
+
+/* \corpomenor{} e \corpomaior{}: fala em corpo menor ou maior por desenho do
+   autor (cochichos e a voz da Criança no stoker_sol). */
+span.corpo-menor { font-size: 0.545em; }
+span.corpo-maior { font-size: 1.364em; }
+
+/* \noindent explícito no LaTeX: parágrafo sem recuo */
+p.noindent {
+  text-indent: 0;
+}
+
+/* Pergunta de entrevista (\noindent\textit{}): sem recuo + margem em cima,
+   criando o espaço entre um bloco pergunta/resposta e o seguinte. */
+p.entrevista-pergunta {
+  text-indent: 0;
+  margin-top: 1.4em;
+}
+
+/* Argumento de capítulo ({argumento} do impresso): bio do entrevistador e
+   proveniência do texto, no verso da página de título do capítulo. No EPUB,
+   bloco menor e destacado entre a abertura e o texto da entrevista. */
+div.argumento {
+  font-size: 0.85em;
+  margin: 2em 0 2.5em;
+  padding: 0.8em 0;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+div.argumento p {
+  text-indent: 0;
+  margin: 0 0 0.6em;
+  text-align: justify;
+}
+
+div.argumento p:last-child {
+  margin-bottom: 0;
+}
+
+/* Entrada da lista bibliohedra (\tit do impresso): corpo menor
+   (\footnotesize) e recuo francês, uma entrada por parágrafo.
+   JUSTIFICADA como no impresso (a bibliohedra segue a mancha justificada). */
+p.bib-entry {
+  font-size: 0.85em;
+  margin: 0 0 0.5em 1.4em;
+  text-indent: -1.4em;
+  text-align: justify;
+}
+
+/* Endereços eletrônicos: quebram em qualquer ponto SEM hífen de
+   translineação (ABNT — um hífen inserido na quebra se confundiria com
+   hífen do próprio endereço). */
+a.url,
+span.url {
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+/* ===== REFERÊNCIAS BIBLIOGRÁFICAS ===== */
+/* Remove indentação das entradas bibliográficas */
+section[id*="referências"] p,
+section[id*="referencias"] p,
+section[id*="bibliography"] p,
+.referencias p,
+.references p {
+  text-indent: 0;
+  margin-bottom: 1em;
+}
+
+/* ===== 4. CITAÇÕES EM BLOCO (BLOCKQUOTE) ===== */
+/* 
+   ESTILO CLÁSSICO: 
+   - Apenas indentação lateral (sem barra, sem itálico forçado)
+   - Menor tamanho de fonte para diferenciação sutil
+   - Preserva itálico/negrito do conteúdo original
+*/
+blockquote {
+  margin: 1.5em 0;
+  padding: 0;
+  /* Sem bordas decorativas */
+  font-size: 0.95em;
+  /* Sem font-style: italic - preserva formatação original */
+}
+
+blockquote p {
+  text-indent: 0;
+  margin-bottom: 0.8em;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 5. CÓDIGO ===== */
+code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  white-space: pre-wrap;
+  padding: 1em;
+  font-size: 0.85em;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+/* ===== 5.5. TABELAS ===== */
+/* Corpo reduzido (0.8em): tabelas de dados densas estouravam a largura
+   nos leitores pequenos */
+table,
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.8em;
+  page-break-inside: avoid;
+}
+
+/* Divisor de seção "* * *" (\asterisc do impresso).
+   !important + regra para <p> interno: leitores (Apple Books) forçam
+   justificação nos parágrafos por cima do CSS do editor. */
+div.asterisc,
+p.asterisc {
+  text-align: center !important;
+  text-indent: 0 !important;
+  margin: 1.4em 0;
+  letter-spacing: 0.2em;
+}
+
+.asterisc p {
+  text-align: center !important;
+  text-indent: 0 !important;
+}
+
+table caption,
+.comparison-table caption {
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  text-align: left;
+}
+
+table th,
+table td,
+.comparison-table th,
+.comparison-table td {
+  padding: 0.6em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #ccc;
+}
+
+table th,
+.comparison-table th {
+  font-weight: bold;
+  border-bottom: 2px solid #333;
+}
+
+/* Nota abaixo da tabela (\parbox do impresso: "*Número de casados...") */
+p.table-note {
+  font-size: 0.8em;
+  text-indent: 0;
+  text-align: left;
+  margin: 0.4em 0 1.2em 0;
+}
+
+table tr:last-child td,
+.comparison-table tr:last-child td {
+  border-bottom: 2px solid #333;
+}
+
+/* ===== 6. IMAGENS E FIGURAS ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5em auto;
+  max-height: 90vh;
+}
+
+figure {
+  margin: 1.5em 0;
+  padding: 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+/* ===== 6a. PÁGINA DE CAPA ===== */
+/* 
+   A capa deve ocupar exatamente 100% da viewport
+   sem duplicação e sem quebras de página extras
+*/
+body#cover {
+  margin: 0;
+  padding: 0;
+}
+
+#cover-image {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cover-image img {
+  max-width: 100%;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* Esconde o SVG duplicado gerado pelo Pandoc */
+#cover-image svg {
+  display: none;
+}
+
+/* ===== FIGURAS ===== */
+figure {
+  margin: 1.5em 0;
+  padding: 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption,
+.caption,
+p.caption {
+  font-size: 0.85em;
+  text-align: center;
+  margin-top: 0.75em;
+  line-height: 1.4;
+  color: #555;
+  font-style: normal;
+  padding: 0 1em;
+}
+
+/* ===== 6b. QR CODES ===== */
+/* Bloco central com rótulo; tamanho fixo (140px escaneia bem da tela) */
+.qrcode {
+  text-align: center;
+  margin: 1.5em 0;
+  page-break-inside: avoid;
+}
+
+.qrcode .qr-label,
+.qrcode p.qr-label {
+  text-indent: 0;
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+.qrcode img {
+  width: 140px;
+  height: auto;
+  max-width: 50%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Rede de segurança: QR reconhecido pelo nome do arquivo. Pega o
+   \includegraphics solto (colofon, abertura de livro) que o Pandoc converte
+   sem classe nenhuma e que sairia no tamanho natural da imagem. */
+img[src*="qrcode"],
+img[src*="qr-code"],
+img[src*="qr_code"] {
+  width: 140px;
+  height: auto;
+  max-width: 50%;
+  margin: 1.5em auto;
+  display: block;
+}
+
+/* ===== 7. NOTAS DE RODAPÉ ===== */
+a.footnoteRef,
+a.footnote-ref,
+sup a {
+  vertical-align: super;
+  font-size: 0.75em;
+  text-decoration: none;
+  line-height: 0;
+}
+
+section.footnotes,
+.footnotes {
+  margin-top: 3em;
+  padding-top: 1em;
+  font-size: 0.9em;
+}
+
+/* Esconde a linha horizontal antes das notas de rodapé */
+/* Notas no fim do capítulo sem recuo, como no impresso (edlab-footnotes.sty,
+   \parindent 0em): a nota começa encostada, pelo número (0.32.7). Vale também
+   para os parágrafos seguintes de uma nota longa. */
+aside.footnote p,
+section.footnotes p {
+  text-indent: 0 !important;
+}
+
+/* Número da nota no fim do capítulo, que volta à chamada (0.32.5) */
+a.footnote-back {
+  text-decoration: none;
+  font-weight: normal;
+}
+
+section.footnotes hr,
+.footnotes hr {
+  display: none;
+}
+
+/* ===== 8. NAVEGAÇÃO / TOC ===== */
+/* Namespace para seletores epub: */
+@namespace epub "http://www.idpf.org/2007/ops";
+
+nav[epub|type="toc"],
+nav#toc,
+nav {
+  padding: 0.5em;
+}
+
+/* Remove TODA numeração automática de listas no TOC */
+/* Seletores abrangentes para garantir compatibilidade */
+nav ol,
+nav ul,
+nav[epub|type="toc"] ol,
+nav#toc ol,
+ol.toc,
+ol.toc ol,
+#toc ol,
+#toc ul {
+  list-style: none !important;
+  list-style-type: none !important;
+  padding: 0 !important;
+  padding-left: 0 !important;
+  margin: 0;
+  margin-left: 0;
+  counter-reset: none !important;
+}
+
+/* Sublistas (subseções) - indentação */
+ol.toc ol,
+nav ol ol,
+#toc ol ol {
+  padding-left: 1.5em !important;
+}
+
+nav li,
+nav[epub|type="toc"] li,
+nav#toc li,
+ol.toc li,
+#toc li {
+  margin-bottom: 0.35em;
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+nav a,
+nav[epub|type="toc"] a,
+nav#toc a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Espaçamento entre seções do TOC */
+/* Front matter (Rosto, Créditos, Sobre o livro) - sem numeração */
+.toc-frontmatter {
+  font-size: 0.9em;
+}
+
+/* Último item antes de nova seção - adiciona espaço abaixo */
+.toc-section-end {
+  margin-bottom: 1.4em !important;
+}
+
+/* Primeiro item de nova seção - adiciona espaço acima */
+.toc-section-start {
+  margin-top: 1.4em !important;
+}
+
+/* Entrada de PARTE no sumário: respiro acima do grupo.
+   Junto com itens uniformes (0.35em) e o respiro pós-frontmatter
+   (.toc-section-end), é o ÚNICO espaçamento diferenciado do sumário. */
+li.toc-part {
+  margin-top: 1.4em !important;
+}
+
+/* CSS counter removido - era conflitante com numeração do ol */
+
+/* ===== 9. CLASSES UTILITÁRIAS ===== */
+
+/* Alinhamentos */
+.flushright {
+  text-align: right;
+  margin-left: 40%;
+  font-size: 0.85em;
+  margin-top: 2em;
+}
+
+.center {
+  text-align: center;
+}
+
+.flushleft {
+  text-align: left;
+}
+
+/* Epígrafe (genérica em texto) */
+div.epigraph {
+  margin: 2em 0 2em 30%;
+  text-align: right;
+  font-size: 0.85em;
+}
+
+div.epigraph p,
+div.epigraph div {
+  text-indent: 0 !important;
+}
+
+div.epigraph .author,
+div.epigraph p.author,
+div.epigraph p.attribution {
+  margin-top: 0.5em;
+  font-style: normal;
+  font-size: 0.9em;
+}
+
+div.epigraph p.attribution {
+  font-variant: small-caps;
+}
+
+/* ===== Epígrafe de página inteira ===== */
+/* Bloco à direita, texto alinhado à ESQUERDA dentro do bloco, itálico,
+   centralizado verticalmente. Recuo de 25% (~75% de largura, próximo do
+   \epigraphwidth .8\textwidth usado nos impressos): 45% espremia os versos
+   e forçava quebras que não existem no livro. */
+.epigrafe-page,
+section.epigrafe-page {
+  page-break-before: always;
+  page-break-after: auto;
+  margin-top: 10em; /* fallback sem flex */
+  margin-left: 25%;
+  text-align: left;
+}
+
+@supports (display: flex) {
+  .epigrafe-page,
+  section.epigrafe-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* centro vertical, como \vspace*{\fill} */
+    min-height: 90vh;
+    margin-top: 0;
+  }
+}
+
+.epigrafe-page div.epigraph,
+.epigrafe-page .epigraph-full {
+  margin: 0;
+  text-align: left;
+  font-style: italic; /* \itshape do impresso */
+}
+
+/* O p { text-align: justify } genérico vence a HERANÇA do alinhamento
+   da section — é preciso declarar explicitamente nos filhos. */
+.epigrafe-page p,
+.epigrafe-page div {
+  text-indent: 0;
+  text-align: left;
+}
+
+.epigrafe-page .attribution,
+.epigraph-full .attribution {
+  text-align: left; /* alinhada com os versos, como no impresso */
+  font-style: normal;
+  font-variant: small-caps;
+  margin-top: 1em;
+}
+
+/* ===== Dedicatória de página inteira ===== */
+/* Impresso: \vspace*{\fill} + \hfill texto + \vspace*{\fill} —
+   texto à DIREITA, centralizado verticalmente. */
+section.dedicatoria {
+  page-break-before: always;
+  page-break-after: auto;
+  margin-top: 10em; /* fallback sem flex */
+  font-size: 0.85em;
+  text-align: right;
+  margin-left: 35%;
+}
+
+@supports (display: flex) {
+  section.dedicatoria {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* centro vertical (era flex-end = pé da página) */
+    min-height: 90vh;
+    margin-top: 0;
+  }
+}
+
+section.dedicatoria p {
+  margin: 0.5em 0;
+  text-indent: 0;
+  text-align: right; /* vence o p { text-align: justify } genérico */
+}
+
+section.dedicatoria .ornament {
+  text-align: center;
+  margin: 1em 0;
+  font-size: 1.2em;
+}
+
+/* Versos/Poesia */
+div.verse {
+  margin: 1.5em 2em;
+  white-space: normal;
+}
+
+/* Small Caps */
+/* Múltiplas abordagens para garantir compatibilidade: */
+/* 1. font-variant-caps (moderno) */
+/* 2. font-variant: small-caps (legacy) */
+/* 3. letter-spacing para melhor legibilidade */
+.smallcaps,
+span.smallcaps {
+  font-variant: small-caps;
+  font-variant-caps: small-caps;
+  font-weight: inherit;
+  /* Herda do pai (bold em títulos, normal em texto) */
+  letter-spacing: 0.03em;
+  /* Evita que o texto seja tratado como em itálico */
+  font-style: normal;
+}
+
+/* Garante smallcaps em notas de rodapé (Apple Books issue) */
+aside.footnote .smallcaps,
+aside.footnote span.smallcaps,
+section.footnotes .smallcaps,
+.footnotes .smallcaps {
+  font-variant: small-caps;
+  /* O pós-processamento põe o versalete das notas em MAIÚSCULAS (o popup do
+     Apple Books ignora o CSS). Com small-caps, maiúscula sai caixa-alta cheia
+     em todo leitor; all-small-caps a leva a versalete onde o CSS vale. Leitor
+     sem font-variant-caps fica no small-caps de cima (0.32.8). */
+  font-variant-caps: all-small-caps;
+}
+
+span.versal {
+  font-variant: small-caps;
+  font-weight: bold;
+}
+
+/* ===== 10. DIDASCÁLIA ===== */
+/* 
+   Texto introdutório isolado antes de \part.
+   Estilo clássico: página própria, texto na parte inferior,
+   sem decorações visuais.
+*/
+aside.didascalia,
+section.didascalia {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 70vh;
+  padding: 2em 0;
+  margin: 0;
+  page-break-before: always;
+  /* SEM page-break-after para evitar páginas em branco */
+}
+
+aside.didascalia p,
+section.didascalia p {
+  text-indent: 0;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+aside.didascalia strong,
+section.didascalia strong {
+  font-weight: bold;
+}
+
+/* ===== 11. ACESSIBILIDADE ===== */
+/* Foco visível para navegação por teclado */
+a:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Esconder visualmente mas manter acessível */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Esconder completamente títulos estruturais (usado em Rosto e Créditos) */
+/* IMPORTANTE: Aplicar a h1, h2, h3 para cobrir todos os casos */
+h1.hidden,
+h2.hidden,
+h3.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 12. PARTES (h1.part-title) ===== */
+/* 
+   Títulos de Parte: centralizados no meio da página
+   Derivados de \part do LaTeX
+   Ocupa uma página inteira, texto centralizado horizontal e verticalmente
+*/
+
+/* O h1 com classe part-title é tratado como página de título de parte */
+h1.part-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 85vh;
+  font-size: 2.2em;
+  font-weight: bold;
+  font-variant: normal;
+  text-transform: none;
+  margin: 0;
+  padding: 2em 1em;
+  page-break-before: always;
+  /* SEM page-break-after para evitar página em branco */
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+}
+
+/* Fallback: section que contém apenas h1.part-title */
+section:has(> h1.part-title) {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* A section.part-title recebe apenas quebra de página */
+section.part-title {
+  page-break-before: always;
+}
+
+/* Elementos filhos da section.part-title resetam para normal */
+section.part-title>section,
+section.part-title section,
+section.part-title p,
+section.part-title blockquote,
+section.part-title table,
+section.part-title li {
+  font-variant: normal;
+  text-align: justify;
+}
+
+/* Poema que abre a parte (o proêmio "Todos na tarde dourada" do
+   carroll_alice, no bloco bilíngue aberto por \part*): sem isto herdava o
+   versalete e o centralizado do título da parte. */
+section.part-title .estrofe {
+  font-variant: normal;
+  text-align: left;
+}
+
+/* ===== 12a. ROSTO (página de título) ===== */
+section.rosto,
+.rosto {
+  text-align: center;
+  padding: 2em 1em;
+  /* Layout simples, SEM flex/min-height:98vh. Em leitores paginados
+     (Thorium/Readium) o 98vh + flex empurrava o bloco da editora
+     (logo + cidade/ano) para a página SEGUINTE à do rosto. O
+     empilhamento natural mantém tudo — logo inclusive — numa página só. */
+}
+
+/* Remove indentação de todos os parágrafos na página de rosto */
+.rosto p,
+section.rosto p {
+  text-indent: 0;
+  text-align: center;
+  margin: 0.3em 0;
+}
+
+.rosto-titulo {
+  margin-top: 3em;
+  text-align: center;
+}
+
+.rosto-titulo strong {
+  font-size: 1.8em;
+  font-weight: bold;
+  display: block;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.rosto-titulo em {
+  font-size: 1em;
+  font-style: italic;
+  display: block;
+  margin-top: 0.5em;
+  text-align: center;
+}
+
+.rosto-autor {
+  font-size: 1em;
+  margin-top: 2em;
+  text-align: center;
+}
+
+.rosto-contribuidor {
+  font-size: 0.85em;
+  margin-top: 2em;
+  text-align: center;
+}
+
+.rosto-spacer {
+  height: 3em;
+}
+
+.rosto-editora {
+  font-size: 0.75em;
+  margin-bottom: 2em;
+  text-align: center;
+}
+
+/* Tamanho FIXO em px (não max-*): vários leitores ignoram max-width/max-height
+   em imagens e caem no tamanho intrínseco do arquivo (690×230 no logo atual),
+   fazendo o logo escalar com a tela. O <img> também leva width/height="108/36"
+   como atributos, fallback para leitores que descartam o CSS do editor. */
+.rosto-editora img,
+img.logo-editora {
+  width: 108px;
+  height: 36px;
+  margin: 0 auto 0.5em auto;
+  display: block;
+}
+
+/* NOTA: removido o invert via @media (prefers-color-scheme: dark). Leitores EPUB
+   (Thorium/Readium) controlam o próprio tema, independentemente do
+   prefers-color-scheme do SISTEMA. Quando o SO está em dark mode mas o leitor
+   renderiza em fundo claro (tema dia/sépia), o invert deixava o logo preto
+   BRANCO — invisível no fundo claro (era exatamente o bug do "logo não aparece").
+   O logo preto sobre transparente aparece corretamente no fundo claro. */
+
+/* ===== 12b. PRETAS (sinopse/bios) ===== */
+section.pretas,
+.pretas {
+  font-size: 0.9em;
+  line-height: 1.6;
+  padding: 2em 1em;
+  page-break-before: always;
+  /* Pretas em página própria, após créditos */
+}
+
+.pretas p {
+  text-indent: 0;
+  text-align: justify;
+  margin-bottom: 1em;
+}
+
+/* ===== 12c. CRÉDITOS ===== */
+section.creditos,
+.creditos {
+  font-size: 0.75em;
+  line-height: 1.5;
+  padding: 2em 1em;
+  page-break-before: always;
+  /* Créditos em página própria, após rosto */
+}
+
+.creditos p {
+  text-indent: 0;
+  text-align: left;
+  margin-bottom: 0.3em;
+}
+
+/* Avisos do pé dos créditos: apoio institucional (com logotipo), Acordo
+   Ortográfico, direitos reservados, depósito legal. */
+.creditos-avisos {
+  margin: 1.6em 0 0.6em;
+}
+
+.creditos-avisos p {
+  margin-bottom: 0.8em;
+}
+
+p.creditos-logo {
+  margin-bottom: 0.9em;
+}
+
+p.creditos-logo img {
+  width: 30%;
+  max-width: 140px;
+  height: auto;
+}
+
+/* ===== 13. COLOFON DIGITAL ===== */
+/* 
+   Colofon para edições digitais.
+   Posicionado na parte inferior da página.
+*/
+.colofon-digital,
+section.colofon-digital {
+  /* SEM page-break-before - segue naturalmente após o conteúdo */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Posiciona no fim da página */
+  min-height: 85vh;
+  text-align: center;
+  padding: 2em;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.colofon-digital p,
+.colofon-digital .colofon-text {
+  text-indent: 0;
+  text-align: center;
+  margin-bottom: 1em;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+}
+
+.colofon-digital .ornament,
+p.ornament {
+  font-size: 1.5em;
+  margin-top: 1.5em;
+  text-align: center;
+}
+
+/* QR code do colofão. O impresso o põe no falso rosto; como o falso rosto não
+   vai para o EPUB, ele desce para cá — centralizado, entre o texto e o
+   ornamento. 140 px é o mesmo tamanho que escaneava bem na abertura. */
+.colofon-qr {
+  text-indent: 0;
+  text-align: center;
+  margin: 1.6em 0 0;
+}
+
+.colofon-qr img {
+  width: 140px;
+  height: auto;
+  max-width: 50%;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Texto editorial que divide a página do colofão no impresso (leitura da
+   capa, epígrafe final). Fica ACIMA do colofão digital, em corpo de leitura;
+   quando existe, o colofão perde a altura de página cheia, senão a nota da
+   conversão cairia sozinha numa tela adiante. */
+.colofon-editorial {
+  font-size: 0.85em;
+  line-height: 1.6;
+  padding: 2em 1em 0;
+  page-break-before: always;
+}
+
+.colofon-editorial p,
+.colofon-editorial li {
+  text-indent: 0;
+  text-align: justify;
+  margin-bottom: 0.8em;
+}
+
+.colofon-editorial + .colofon-digital,
+.colofon-editorial + section.colofon-digital {
+  min-height: 0;
+  page-break-before: avoid;
+}
+
+/* Estilo legado para compatibilidade */
+
+/* ===== 14. REFERÊNCIAS BIBLIOGRÁFICAS ===== */
+/* H2 dentro de seção de referências: tamanho reduzido */
+h2.ref-subheading {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  text-align: left;
+  page-break-after: avoid;
+}
+
+/* Reseta font-weight normal para o conteúdo da section (Pandoc aplica classe à section também) */
+section.ref-subheading {
+  font-weight: normal;
+}
+
+section.ref-subheading p {
+  font-weight: normal;
+}
+
+/* ==========================================================================
+   FORMATAÇÃO DE POESIA (Ambiente Verse) — Arquitetura KF8-safe (sem flexbox
+   nem position:absolute nas estruturas críticas de verso)
+   ========================================================================== */
+
+/* --- Estrutura de Poema -------------------------------------------------- */
+
+/* Estrofe: agrupa versos de uma mesma estrofe */
+.estrofe { margin: 2em 0; }
+/* Espaçadores verticais de \smallskip/\medskip/\bigskip (alturas distintas).
+   <p> com &#160; (o Pandoc descarta <div> vazios); altura via font-size. */
+.vspace-small { font-size: 0.6em; margin: 0; line-height: 1; }
+.vspace-medium { font-size: 1.1em; margin: 0; line-height: 1; }
+.vspace-big { font-size: 1.8em; margin: 0; line-height: 1; }
+
+/* Verso: linha individual de poema (sem p/br) */
+.verso { margin: 0; padding: 0; }
+
+/* --- Tática do Bloco de Medida (\phantom + \llap) ------------------------ */
+
+/* Container inline que assume a largura exata da string de referência */
+.bloco-medida {
+  display: inline-block;
+  max-width: 100%;
+  text-align: left;
+}
+
+/* Fio-guia invisível que força a largura do bloco-medida:
+   height:0 + overflow:hidden preserva a largura sem ocupar espaço vertical */
+.guia-invisivel {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  color: transparent;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  line-height: 0;
+}
+
+/* Texto alinhado à direita dentro do bloco-medida (substitui .poem-llap) */
+.right {
+  text-align: right;
+  display: block;
+}
+
+/* --- Espaçamento Distribuído (\hfill) — tabela CSS nativa ---------------- */
+
+/* Linha bipartida: texto à esquerda e à direita (\hfill / makebox) */
+.linha-distribuida {
+  display: table;
+  width: 100%;
+  text-indent: 0;
+}
+.celula-esq {
+  display: table-cell;
+  text-align: left;
+  vertical-align: bottom;
+}
+.celula-centro {
+  display: table-cell;
+  text-align: center;
+  vertical-align: bottom;
+}
+.celula-dir {
+  display: table-cell;
+  text-align: right;
+  vertical-align: bottom;
+}
+
+/* --- Texto Fantasma (\phantom isolado) ----------------------------------- */
+/* aria-hidden cuida da acessibilidade; visibility:hidden preserva espaço */
+.poem-phantom {
+  visibility: hidden;
+}
+
+/* --- Classes utilitárias de gap e bloco ---------------------------------- */
+
+/* Gaps exatos baseados em em/ex/cm do LaTeX */
+.poem-gap {
+  display: inline-block;
+}
+
+/* Linha pontilhada: \makebox[X]{\dotfill} */
+.poem-dotfill {
+  display: inline-block;
+  border-bottom: 1.5px dotted currentColor;
+  vertical-align: bottom;
+  margin-bottom: 0.1em;
+}
+
+/* Rótulos alinhados (usado para inícios de estrofe paralelos) */
+.poem-label {
+  display: inline-block;
+  min-width: 4em;
+  text-align: left;
+}
+
+/* Alinhamentos de bloco do \makebox[\linewidth] */
+.poem-center {
+  display: block;
+  text-align: center;
+  width: 100%;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.poem-left {
+  display: block;
+  text-align: left;
+  width: 100%;
+}
+
+/* --- Bibliografia -------------------------------------------------------- */
+section[id*="bibliografia"] p,
+section[id*="referencias"] p {
+  text-indent: 0;
+  margin-bottom: 1em;
+}
+
+/* --- Falso frontispício textual (1-fronte.tex sem imagem) ---------------- */
+/* Coluna flex para que o QR do pé possa ser empurrado com margin-top: auto,
+   como o \vfill do impresso faz entre o autor e o QR. */
+.falso-rosto {
+  margin-top: 12vh;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 80vh;
+}
+
+.falso-rosto-titulo {
+  font-size: 1.8em;
+  font-weight: bold;
+  text-indent: 0;
+  line-height: 1.2;
+}
+
+.falso-rosto-autor {
+  font-size: 1.15em;
+  text-indent: 0;
+  margin-top: 0.6em;
+}
+
+/* O QR do falso rosto reproduz o impresso: pé da página, à esquerda
+   (dumont_baloes e tolstoi_morte trazem os dois \vfill + \begin{flushleft}).
+   O que muda em relação ao impresso é só o TAMANHO — .3\textwidth em tela
+   vira um QR enorme; 140 px escaneia bem. O `margin-top: auto` faz o papel
+   do \vfill dentro do flex; o padding-top é o respiro para o leitor que
+   ignorar o flex e deixar o QR logo abaixo do autor. */
+.falso-rosto-qr {
+  padding-top: 3em;
+  margin-top: auto;
+  text-indent: 0;
+  text-align: left;
+}
+
+.falso-rosto-qr img {
+  width: 140px;
+  height: auto;
+  max-width: 50%;
+  margin: 0;
+  display: block;
+}
+
+/* Falso rosto que só traz o QR: mesmo lugar, sem título acima. */
+.falso-rosto-so-qr {
+  text-align: left;
+}
+
+/* --- Capítulo-numeral romano (ex-\section*{I} do catálogo antigo) -------- */
+h1.chapter-numeral,
+h2.chapter-numeral,
+h3.chapter-numeral {
+  text-align: center;
+  font-weight: normal;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  font-size: 1.3em;
+}
+
+/* --- Seções promovidas pelo reordenador de headings ----------------------
+   \section/\subsection do impresso saem em versalete minúsculo centralizado
+   (setsecheadstyle/setsubsecheadstyle com \scshape\MakeTextLowercase em
+   todos os livros da casa). O corretor de sequência de headings pode
+   promover h3/h4 a h2 — a classe levelN da section preserva o nível
+   ORIGINAL, então o desenho segue o do impresso mesmo promovido. */
+section.level3 > h2,
+section.level4 > h2,
+section.level4 > h3,
+section.level5 > h2,
+section.level5 > h3,
+section.level5 > h4 {
+  text-align: center;
+  font-weight: normal;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  font-size: 1.05em;
+}
+
+/* ===== COMENTÁRIO DE ABERTURA ({didascalia}/{didascalia2} do impresso) =====
+   Nota do organizador que apresenta cada documento: rótulo "Comentário" em
+   negrito, texto em itálico, corpo menor. No papel ela ocupa a página
+   anterior à abertura; no digital vem logo abaixo do título do capítulo. */
+aside.comentario {
+  font-size: 0.9em;
+  font-style: italic;
+  margin: 0 0 1.6em;
+  padding: 0;
+}
+
+aside.comentario p {
+  text-indent: 0;
+  text-align: justify;
+  margin: 0 0 0.5em;
+}
+
+aside.comentario strong {
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* ===== ÍNDICE REMISSIVO =====
+   Verbetes com links no lugar dos números de página do impresso: corpo
+   menor, recuo francês e subverbetes numa lista sem marcador. */
+div.indice-remissivo {
+  font-size: 0.85em;
+}
+
+div.indice-remissivo p {
+  text-indent: -1em;
+  padding-left: 1em;
+  margin: 0 0 0.2em;
+  text-align: left;
+}
+
+div.indice-remissivo ul {
+  list-style: none;
+  margin: 0 0 0.3em 1.2em;
+  padding: 0;
+}
+
+div.indice-remissivo li {
+  text-indent: -1em;
+  padding-left: 1em;
+  margin: 0;
+}
+
+div.indice-remissivo p.indice-espaco {
+  margin: 0.7em 0 0;
+}
+
+/* ===== FALSO ROSTO: linha de coleção ===== */
+.falso-rosto-linha {
+  text-align: center;
+  font-size: 0.85em;
+  margin-top: 2em;
+}
+
+/* ===== PRETAS: blocos avulsos da orelha (lista de volumes da coleção) ===== */
+.pretas-extra {
+  text-indent: 0;
+  margin: 0 0 0.6em;
+}
+
+ol.pretas-volumes {
+  margin: 0 0 1.2em 1.4em;
+  padding: 0;
+  font-size: 0.95em;
+}
+
+/* ===== QUEBRA FORÇADA NO COMEÇO DO ARQUIVO =====
+   Cada capítulo, parte ou página de paratexto já é um XHTML próprio no spine
+   (--split-level), e o leitor abre cada um em página nova. O page-break-before
+   do h1, da part-title, da epígrafe etc. só faz sentido no meio de um arquivo:
+   no começo, o Apple Books o cumpre mesmo assim e deixa a primeira página do
+   arquivo em branco (duas, na visão de página dupla). No hume_paixoes saíam
+   brancas antes de "Do suicídio" e dos outros textos abertos por h1 — e não
+   antes da Dissertação, aberta por h2 (3/11/2026). A âncora vazia
+   "start-of-text" que o modelo punha antes do conteúdo foi tirada pelo mesmo
+   motivo: ela era o primeiro filho do body, e a quebra caía depois dela. */
+body > section:first-child,
+body > section:first-child > h1:first-child,
+body > section:first-child > h2:first-child,
+body > section:first-child > h3:first-child,
+body > section:first-child > section:first-child,
+body > div:first-child {
+  page-break-before: auto;
+  break-before: auto;
+}
+
+
+/* Algarismo no título de seção (h3, versalete integral). O small-caps só
+   encolhe minúscula; o algarismo ficava em corpo cheio ("seção 2"). Reduzido
+   à altura da versalete, como na Minion do impresso (3/11/2026). */
+h3 span.algarismo-versalete {
+  font-size: 0.8em;
+  letter-spacing: 0.02em;
+}
+
+/* \paragraph em página própria (paragraph-em-pagina: true no metadata.yml):
+   cada aforismo da florbela_memoria numa página, o número sobre a frase. */
+p.paragraph-pagina-numero {
+  page-break-before: always;
+  break-before: page;
+  margin-top: 30%;
+  margin-bottom: 0.8em;
+  text-align: center;
+  text-indent: 0;
+  font-weight: bold;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p.paragraph-pagina-texto {
+  text-align: center;
+  text-indent: 0;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+
+/* Títulos de página isolada não translineiam: o título do rosto, o do falso
+   rosto e os de parte e de livro (\part, \book). A palavra vai inteira para a
+   linha seguinte. O !important é contra o leitor: o Apple Books hifeniza por
+   conta própria e partia “men-tira” no rosto do Sobre verdade e mentira. O
+   overflow-wrap fica no normal para não partir a palavra longa sem hífen. */
+.rosto,
+.rosto *,
+.falso-rosto-titulo,
+.falso-rosto-titulo *,
+h1.part-title,
+.part-title,
+.book-title {
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -epub-hyphens: none !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* Título de \paragraph sem pontuação (o diário do defoe_robinson): o
+   impresso o separa do texto por um quadratim e abre a entrada sem recuo,
+   com uma linha de branco antes. */
+span.paragraph-titulo {
+  margin-right: 0.9em;
+}
+p:has(> span.paragraph-titulo:first-child) {
+  text-indent: 0;
+  margin-top: 1em;
+}
+
+/* paracol de duas colunas (as estações do defoe_robinson, a fala e a
+   verdade do brecht_politicos): uma linha por par, duas células lado a lado. */
+div.paracollinha {
+  display: flex;
+  gap: 1.2em;
+  margin: 0.6em 0;
+}
+div.paracolcel {
+  flex: 1 1 0;
+  min-width: 0;
+}
+div.paracolcel p {
+  text-indent: 0;
+  text-align: left;
+  margin: 0;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+
+/* Estilo para Títulos de Partes */
+.book-title {
+    text-align: center;
+    page-break-before: always;
+    margin-top: 28%;
+    font-variant: small-caps;
+    font-size: 1.5em;
+}
+.part-title {
+    text-align: center;
+    page-break-before: always;
+    margin-top: 20%;
+    font-variant: small-caps;
+}
+
+/* Autor do capítulo */
+.chapter-author {
+    text-align: right;
+    font-variant: small-caps;
+    text-transform: lowercase;
+    margin-top: 1em;
+    margin-bottom: 2em;
+}
+
+/* Epígrafe */
+.epigraph {
+    margin: 2em 0 2em 2em;
+    text-align: right;
+}
+.epigraph-page {
+    margin: 0;
+    text-align: left;
+}
+/* Espaçamento no Sumário e Iconografia */
+li.toc-section-start {
+    margin-top: 1.4em !important;
+    list-style: none;
+}
+li.toc-part {
+    margin-top: 1.4em !important;
+    list-style: none;
+}
+.epigraph .attribution {
+    text-align: right;
+    font-style: normal;
+    font-variant: small-caps;
+    margin-top: 0.5em;
+    font-size: 0.9em;
+}
+
+/* Dedicatória */
+.dedicatoria {
+    page-break-before: always;
+    page-break-after: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 90vh;
+    font-size: 0.85em;
+    text-align: right;
+    margin-left: 35%;
+    text-indent: 0;
+}
+.dedicatoria p {
+    margin: 0.5em 0;
+    text-indent: 0;
+    text-align: right;
+}
+.dedicatoria .ornament {
+    text-align: center;
+    margin: 1em 0;
+    font-size: 1.2em;
+}
+
+/* Epígrafe de Página Inteira */
+.epigrafe-page {
+    page-break-before: always;
+    page-break-after: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 90vh;
+    margin-left: 25%;
+    margin-top: 0;
+    padding-right: 0;
+    text-align: left;
+}
+.epigrafe-page .epigraph {
+    margin: 0;
+}
+.epigraph-full + .epigraph-full {
+    margin-top: 2em;
+}
+.epigraph-quote-block {
+    display: inline-block;
+    text-align: left;
+}
+.epigraph-quote-block .attribution {
+    text-align: left;
+    font-variant: small-caps;
+    margin-top: 0.3em;
+    font-style: normal;
+}
+
+/* Imagens e Legendas */
+figure {
+    margin: 2em 0;
+    text-align: center;
+    page-break-inside: avoid;
+}
+figure img {
+    max-width: 100%;
+    max-height: 90vh;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+}
+figcaption {
+    margin-top: 1.5em;
+    font-size: 0.9em;
+    line-height: 1.5;
+    text-align: center;
+    font-style: italic;
+    font-variant: normal;
+}
+
+/* Foto Falso Frontispício */
+.frontispicio-image-page {
+    page-break-before: always;
+    page-break-after: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 95vh;
+    margin: 0;
+    padding: 0;
+}
+.full-page-figure {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+img.full-page-image {
+    max-height: 95vh;
+}
+.epigraph-full {
+    text-align: left;
+    font-style: italic;
+    font-size: 0.85em;
+    line-height: 1.6;
+    text-indent: 0;
+}
+.epigraph-full p, .epigrafe-page p, .epigraph-full div, .epigrafe-page div {
+    text-indent: 0;
+    text-align: left;
+}
+.epigraph-full .attribution {
+    margin-top: 1em;
+    text-align: left;
+    font-style: normal;
+    font-variant: small-caps;
+}
+.epigraph-full .attribution .smallcaps {
+    font-variant: small-caps;
+}
+
+/* Nova arquitetura HTML/CSS para e-readers antigos (KF8/Kindle) */
+.estrofe { margin: 2em 0; }
+.verso { margin: 0; padding: 0; }
+.vspace-small { font-size: 0.6em; margin: 0; line-height: 1; }
+.vspace-medium { font-size: 1.1em; margin: 0; line-height: 1; }
+.vspace-big { font-size: 1.8em; margin: 0; line-height: 1; }
+p.noindent { text-indent: 0; }
+p.entrevista-pergunta { text-indent: 0; margin-top: 1.4em; }
+/* ênfase dentro de ênfase: no LaTeX a segunda volta ao redondo */
+.upright { font-style: normal; }
+aside.footnote p, section.footnotes p { text-indent: 0 !important; }
+.corpo-menor { font-size: 0.545em; }
+.corpo-maior { font-size: 1.364em; }
+.bloco-medida { display: inline-block; max-width: 100%; text-align: left; }
+.guia-invisivel {
+    display: block; height: 0; overflow: hidden;
+    color: transparent; white-space: nowrap;
+    -webkit-user-select: none; user-select: none; line-height: 0;
+}
+.right { text-align: right; display: block; }
+.linha-distribuida { display: table; width: 100%; text-indent: 0; }
+.celula-esq { display: table-cell; text-align: left; vertical-align: bottom; }
+.celula-centro { display: table-cell; text-align: center; vertical-align: bottom; }
+.celula-dir { display: table-cell; text-align: right; vertical-align: bottom; }
+section[id*='bibliografia'] p,
+section[id*='referencias'] p { text-indent: 0; margin-bottom: 1em; }
+
+/* Ficha Catalográfica (CIP) */
+.ficha-catalografica {
+    max-width: 35em;
+    margin: 2em 0;
+    font-size: 0.85em;
+    line-height: 1.4;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+.ficha-catalografica p {
+    margin: 0 0 0.85em 0;
+    text-indent: 0;
+    text-align: left;
+}
+.ficha-cabecalho p { margin: 0; }
+.sc { font-variant: small-caps; text-transform: lowercase; }
+.ficha-linha {
+    border: none;
+    border-top: 1px solid currentColor;
+    margin: 0.6em 0 0.9em 0;
+}
+.ficha-recuo { padding-left: 0; }
+.ficha-hfill {
+    display: table;
+    width: 100%;
+    margin: 0;
+}
+.ficha-hfill > span:first-child { display: table-cell; text-align: left; }
+.ficha-hfill > span:last-child { display: table-cell; text-align: right; white-space: nowrap; }
