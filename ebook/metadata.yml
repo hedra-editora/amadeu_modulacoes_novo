@@ -18,7 +18,8 @@ lang: pt-BR
 
 # Identificador Único (ISBN ou UUID)
 # O Pandoc usa isso como dc:identifier
-identifier: "ISBN:978-65-89705-19-2"
+identifier: "ISBN:978-65-5159-066-5"
+isbn-digital: "978-65-5159-066-5"
 
 # Categorização (Mapeado para dc:subject)
 # subject: (sem ficha CIP)
@@ -40,7 +41,7 @@ contributor: "Joyce Souza, Rodolfo Avelino e Sérgio Amadeu da Silveira (organiz
 
 # Capa (Caminho relativo à raiz da compilação)
 # O script edlab_epub3.py tenta verificar se esse arquivo existe.
-# cover-image: (removido, arquivo não encontrado)
+cover-image: "images/cover.png"
 
 # Metadados Técnicos de Publicação
 type: "Book"

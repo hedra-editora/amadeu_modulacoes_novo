@@ -52,6 +52,7 @@ São Paulo, 2026
 **capa** Ronaldo Alves, Pedro Botton  
 
 **ISBN** 978-65-89705-19-2  
+**ISBN (digital)** 978-65-5159-066-5  
 **conselho editorial** Adriano Scatolin, Antonio Valverde, Caio Gagliardi, Jorge Sallum, Ricardo Valle, Tales Ab'Saber, Tâmis Parron  
 **composição digital** Luan Maitan  
 
