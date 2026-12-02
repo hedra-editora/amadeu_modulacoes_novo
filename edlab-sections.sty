@@ -9,23 +9,23 @@
 \renewcommand*{\booktitlefont}{\Large}
 \renewcommand*{\midbookskip}{\par\vskip 2\onelineskip}%
 % part changes
-\renewcommand*{\partnamefont}{\Large\scshape\MakeTextLowercase}
-\renewcommand*{\partnumfont}{\Large}
-\renewcommand*{\parttitlefont}{\centering\scshape\MakeTextLowercase\huge}
+\renewcommand*{\partnamefont}{\Huge\scshape\MakeTextLowercase}
+\renewcommand*{\partnumfont}{\Huge\scshape\MakeTextLowercase}
+\renewcommand*{\parttitlefont}{\centering\Huge\bfseries}
 \renewcommand*{\midpartskip}{\par\vskip 2\onelineskip}%
 % chapter
 \setlength{\beforechapskip}{0mm}%
-\setlength{\midchapskip}{\medskipamount}
+\setlength{\midchapskip}{0mm}
 % \renewcommand{\@chapapp}{Cap.}                     % Para mudar etiqueta "Capítulo"
 \setlength{\afterchapskip}{22mm\@plus\baselineskip\@minus\baselineskip}%
-\renewcommand*{\chapnamefont}{\formularlight}%       % Etiqueta
-\renewcommand*{\chapnumfont}{\formularlight}%        % Número
-\renewcommand*{\chaptitlefont}{\Large}%  % Texto
+\renewcommand*{\chapnamefont}{\small\formular\MakeTextUppercase}%       % Etiqueta
+\renewcommand*{\chapnumfont}{\small}%        % Número
+\renewcommand*{\chaptitlefont}{\LARGE\bfseries\swift}%  % Texto
 %\renewcommand*{\chaptitlefont}{\newfontfamily\minion{Minion Pro}\Huge\centering}%  % Texto
 % section
 \setbeforesecskip{1.2\onelineskip}%
 \setaftersecskip{.35\onelineskip}%
-\setsecheadstyle{\large\baselineskip=.7\baselineskip\centering\scshape\MakeTextLowercase}%
+\setsecheadstyle{\small\brabo\baselineskip=.7\baselineskip\centering\scshape\MakeTextLowercase}%
 % subsection
 \setsubsecheadstyle{\MakeTextLowercase{}\centering\small\scshape\MakeTextLowercase}%
 % subsubsection
@@ -37,7 +37,6 @@
 % \setafterparaskip{.08\onelineskip}%
 % \setparaheadstyle{\bfseries\small}%
 }
-
 
 % Cabeços e rodapés 
 % \makeheadposition{baruch}{flushright}{flushleft}{}{}
@@ -59,7 +58,6 @@
   \makeoddhead{baruch}{}{}{}
   \setulmargins{*}{*}{1.9}\headsep=0pt
 }
-
 
 % Ignorar (avançado) ====================================================
 \makepsmarks{baruch}{%
@@ -86,7 +84,4 @@
    \fi
 }
 
-
 \ProcessOptions%
-
-

@@ -1,6 +1,24 @@
 % edlab-footnotes.sty
-\RequirePackage[para]{manyfoot}
-\RequirePackage[stable,multiple]{footmisc}
+\RequirePackage[para*]{manyfoot}
+\RequirePackage[stable,bottom,multiple]{footmisc}
+
+
+
+% Vertical space between paragraphs in multiparagraph footnotes
+\renewcommand{\hangfootparskip}{3pt plus 3pt minus 3pt}
+
+% Setting left margin; this is the smallest value I can get to have 
+% second etc. lines indented to footnote number; 
+% zero put indentation to some positive value, and negative values do not help actually
+\renewcommand{\footnotemargin}{0.00001pt}
+
+% Indentation for 2nd etc. paragraphs in footnotes which cosists of more than one paragraph
+\renewcommand{\hangfootparindent}{1ex}
+
+% Here you can modify the spacing between the footnote 
+% number and the text of footnote; keep this value and \hangfootparindent value the same
+\renewcommand{\footnotelayout}{\hspace{1ex}}
+
 
 % Notas de fim (package: \usepackage{endnotes})
 
@@ -21,15 +39,26 @@
   \hrule width \textwidth height .2pt
   \kern 2.6\p@}}}
 
-\DeclareOption{chicagofootnotes}{\renewcommand{\footnoterule}{\vfill}
+% Condiciona a inserção do ponto apenas a notas numéricas
+\newcommand{\edlab@footnotedot}{%
+  \expandafter\edlab@isnumeric\expandafter{\@thefnmark}%
+}
+\newcommand{\edlab@isnumeric}[1]{%
+  \if!\ifnum9<1#1!\fi
+    .%
+  \fi
+}
+
+\DeclareOption{chicagofootnotes}{
+\renewcommand*\footnoterule{\vfill}
   \renewcommand\@makefntext[1]{\frenchspacing 
     \parindent 0em% 
-    \@thefnmark.~#1}
+    \@thefnmark\edlab@footnotedot~#1}
     % endnotes
     \newcommand\enoteformat{\parindent 1em\theenmark.~}
     }
 
-   %reset das notas
+         %reset das notas
   \pretocmd{\@schapter}{\setcounter{footnote}{0}}{}{}
   \pretocmd{\@chapter}{\setcounter{footnote}{0}}{}{}
 
